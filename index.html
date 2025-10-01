@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Alumnos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Formulario para Crear y Actualizar -->
+        <div class="form-container">
+            <h2 id="form-title">Añadir Nuevo Alumno</h2>
+            <form id="alumno-form">
+                <input type="hidden" id="alumno-id">
+                <div class="form-group">
+                    <input type="text" id="nombres" placeholder="Nombres del alumno" required>
+                    <input type="text" id="apellidos" placeholder="Apellidos del alumno" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email del alumno" required>
+                    <input type="text" id="codigo_estudiante" placeholder="Código de estudiante" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn">Guardar</button>
+                    <button type="button" id="cancel-btn" class="hidden">Cancelar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Listado de Alumnos -->
+        <div class="list-container">
+            <h1>Listado de Alumnos</h1>
+
+            <!-- Formulario de Búsqueda -->
+            <form id="search-form" class="search-container">
+                <input type="search" id="search-input" placeholder="Buscar por nombre, email, código...">
+                <button type="submit">Buscar</button>
+                <button type="reset" id="clear-search-btn">Limpiar</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombres</th>
+                        <th>Apellidos</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="alumnos-tbody">
+                    <!-- Las filas se insertarán aquí -->
+                </tbody>
+            </table>
+            <div class="pagination">
+                <button id="prev-btn">Anterior</button>
+                <span id="page-info"></span>
+                <button id="next-btn">Siguiente</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
